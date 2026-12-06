@@ -17,6 +17,25 @@ clientes -- s1 -- VNF1 -- VNF2 -- VNF3 -- VNF4 -- r1 -- s2 -- servidores
 
 A ordem da cadeia e os parâmetros de cada VNF estão em `config/chain.yaml`.
 
+## Documentos e vídeo
+
+- [Relatório final](docs/relatorio/relatorio.pdf)
+- [Relatório de progresso](docs/progresso/progresso.pdf)
+- [Proposta](docs/proposta/proposta.pdf)
+- [Vídeo de demonstração](docs/video/demonstracao.mp4) (cerca de 7 minutos)
+- [Guia da demonstração](docs/guia-demonstracao.md)
+
+## Resultado principal
+
+VoIP (80 kbit/s), vídeo (4 Mbit/s) e quatro fluxos TCP num gargalo de 10 Mbit/s, média de cinco corridas de 60 s:
+
+| Configuração | Atraso VoIP (p95) | Perdas VoIP | Perdas vídeo | Débito TCP | MOS VoIP |
+|---|---|---|---|---|---|
+| Sem QoS | 108,5 ms | 0,33% | 0,40% | 5,60 Mbit/s | 4,31 |
+| Cadeia completa | 5,4 ms | 0% | 0% | 5,58 Mbit/s | 4,40 |
+
+O VoIP fica apenas com o atraso do núcleo (5 ms) e o TCP mantém o débito; o custo passa para o atraso da classe best effort. Os restantes cenários (vídeo fora do perfil, tráfego não autorizado, condições do núcleo, otimização e sobrecarga) estão no relatório final e em `results/full/figures/`.
+
 ## Ambiente
 
 O projeto corre num Ubuntu 22.04 com Containernet (Mininet com contentores Docker), Docker e Open vSwitch. Há duas formas de o obter.
@@ -29,11 +48,33 @@ Numa consola do Windows, criar uma distribuição dedicada:
 wsl --install Ubuntu-22.04 --name qosi
 ```
 
-Dentro dela, ativar o systemd em `/etc/wsl.conf` (`[boot]` seguido de `systemd=true`), reiniciá-la com `wsl --terminate qosi` e, na pasta do repositório, instalar tudo (entre 3 e 20 minutos, conforme a ligação à Internet):
+Dentro dela, ativar o systemd (o comando não faz nada se já estiver ativo):
+
+```bash
+grep -q '^systemd=true' /etc/wsl.conf 2>/dev/null || printf '\n[boot]\nsystemd=true\n' | sudo tee -a /etc/wsl.conf
+```
+
+Reiniciar a distribuição a partir do Windows e voltar a abri-la:
+
+```bash
+wsl --terminate qosi
+```
+
+```bash
+wsl -d qosi
+```
+
+Obter o código e instalar tudo (entre 3 e 20 minutos, conforme a ligação à Internet):
+
+```bash
+git clone https://github.com/Daydream127/Qosi.git && cd Qosi
+```
 
 ```bash
 sudo bash scripts/provision-all.sh
 ```
+
+No fim, `sudo make test` deve terminar com `26/26 verificações passaram`.
 
 O WSL2 desliga a distribuição ao fim de algum tempo sem uso. O Prometheus e o Grafana voltam a arrancar sozinhos quando ela é reaberta; a topologia tem de ser lançada de novo.
 
@@ -47,7 +88,9 @@ vagrant up
 vagrant ssh
 ```
 
-Dentro da VM, o repositório está em `/vagrant`. Em Windows com o Hyper-V ativo (por exemplo, com o WSL2 instalado), o VirtualBox fica muito lento e as medições de atraso deixam de ser fiáveis; nesse caso, usar a opção A.
+Dentro da VM, o repositório está em `/vagrant`. Em Windows com o Hyper-V ativo (por exemplo, com o WSL2 instalado), o VirtualBox fica muito lento e as medições de atraso deixam de ser fiáveis; nesse caso, usar a opção A. Todas as experiências do relatório foram feitas com a opção A.
+
+Em qualquer das opções, convém ter pelo menos 4 núcleos e 8 GB de memória livres: com o processador ocupado, o atraso medido fica mais irregular.
 
 ## Utilização
 
@@ -59,12 +102,13 @@ Todos os comandos correm como root, na raiz do repositório, dentro do ambiente 
 | `sudo make smoke` | Teste rápido do ambiente (dois contentores e um switch) |
 | `sudo make test` | Testa cada VNF isoladamente, com tráfego controlado |
 | `sudo make run PROFILE=full` | Arranca a topologia e abre a consola do Mininet |
-| `sudo make monitoring` | Arranca o Prometheus (porta 9090) e o Grafana (porta 3000) |
+| `sudo make monitoring` | Arranca o Prometheus e o Grafana; o dashboard abre sem login em http://localhost:3000 |
 | `sudo make demo` | Corre o roteiro da demonstração de uma vez (ver `docs/guia-demonstracao.md`) |
 | `sudo /opt/containernet/venv/bin/python3 topology/run.py --demo 120 --stress` | Gera dois minutos de tráfego, para ver o dashboard do Grafana a mexer |
 | `sudo make experiments SET=quick` | Corre a campanha de experiências e gera os gráficos (ver abaixo) |
 | `make plots SET=quick` | Volta a gerar só os gráficos e a tabela-resumo, sem repetir a campanha |
 | `sudo make clean` | Limpa os restos de uma topologia que não terminou bem |
+| `sudo make relatorio` | Compila o relatório final (também `proposta` e `progresso`) |
 
 Os perfis (`PROFILE`) estão definidos em `config/chain.yaml`:
 
@@ -125,3 +169,5 @@ Há dois conjuntos: `quick` (corridas de 15 s, 2 repetições, cerca de uma hora
 ## Autores
 
 André Miguel Rego Trindade Pinto (pg65400), Diogo Fernandes Pinto (pg65405) e Francisco José Fidalgo Lage (pg65407).
+
+Todas as partes do trabalho foram feitas em conjunto pelos três elementos, em sessões de trabalho comuns; a contribuição é igual.
