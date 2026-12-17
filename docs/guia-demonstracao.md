@@ -264,8 +264,8 @@ A UC permite. Respondam com transparência sobre como a usaram; o que conta é s
 | O Grafana não abre | Correr `sudo make monitoring`; confirmar que o WSL2 não foi desligado |
 | O Grafana abre mas não tem dados | A topologia tem de estar a correr; confirmar o intervalo "Last 5 minutes" |
 | Os atrasos estão estranhos | Fechar aplicações pesadas e repetir; ligar o computador à corrente |
-| Não há tempo ou a rede falha | Mostrar a captura do Grafana e a saída do `make test` do relatório de progresso |
+| Não há tempo ou a demonstração falha | Mostrar o vídeo `docs/video/demonstracao.mp4`: a demonstração no terminal começa em 1:08 e o Grafana em 4:47 |
 
 ## 8. Divisão sugerida
 
-Com três elementos, uma divisão simples: um apresenta a arquitetura e as VNFs (secção 4), outro conduz a demonstração (secção 3) e o terceiro apresenta os resultados e as limitações (secções 5 e 6). Todos devem conseguir responder às perguntas da secção 6.
+Com três elementos, uma divisão simples: um apresenta a arquitetura e as VNFs (secção 4), outro conduz a demonstração (secção 3) e o terceiro apresenta os resultados e as limitações (secções 5 e 6). Todos devem conseguir responder às perguntas da secção 6. O texto a dizer em cada parte, com tempos, está no [guião da apresentação](guia-apresentacao.md).
