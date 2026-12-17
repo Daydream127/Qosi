@@ -30,3 +30,7 @@ monitoring/targets/
 
 # Resultados de ensaio da campanha
 results/smoke/
+
+# Guias de preparação da demonstração (ficam só neste PC)
+docs/guia-demonstracao.md
+docs/roteiro-demonstracao.md

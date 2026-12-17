@@ -23,9 +23,6 @@ A ordem da cadeia e os parâmetros de cada VNF estão em `config/chain.yaml`.
 - [Relatório de progresso](docs/progresso/progresso.pdf)
 - [Proposta](docs/proposta/proposta.pdf)
 - [Vídeo de demonstração](docs/video/demonstracao.mp4) (cerca de 7 minutos)
-- [Guia da demonstração](docs/guia-demonstracao.md)
-- [Guião da apresentação](docs/guia-apresentacao.md)
-- [Roteiro da demonstração](docs/roteiro-demonstracao.md): comandos pela ordem, com o que aparece em cada um
 
 ## Resultado principal
 
@@ -105,7 +102,7 @@ Todos os comandos correm como root, na raiz do repositório, dentro do ambiente 
 | `sudo make test` | Testa cada VNF isoladamente, com tráfego controlado |
 | `sudo make run PROFILE=full` | Arranca a topologia e abre a consola do Mininet |
 | `sudo make monitoring` | Arranca o Prometheus e o Grafana; o dashboard abre sem login em http://localhost:3000 |
-| `sudo make demo` | Corre o roteiro da demonstração de uma vez (ver `docs/guia-demonstracao.md`) |
+| `sudo make demo` | Corre de uma vez os comandos de demonstração de `docs/demo-comandos.txt` |
 | `sudo /opt/containernet/venv/bin/python3 topology/run.py --demo 120 --stress` | Gera dois minutos de tráfego, para ver o dashboard do Grafana a mexer |
 | `sudo make experiments SET=quick` | Corre a campanha de experiências e gera os gráficos (ver abaixo) |
 | `make plots SET=quick` | Volta a gerar só os gráficos e a tabela-resumo, sem repetir a campanha |
@@ -165,7 +162,7 @@ Há dois conjuntos: `quick` (corridas de 15 s, 2 repetições, cerca de uma hora
 | `docs/proposta/` | Proposta (Etapa 1), em LaTeX |
 | `docs/progresso/` | Relatório de progresso (Etapa 2), em LaTeX |
 | `docs/relatorio/` | Relatório final (Etapa 3), em LaTeX |
-| `docs/guia-demonstracao.md` | Guia para explicar e demonstrar o trabalho |
+| `docs/demo-comandos.txt` | Comandos de demonstração usados pelo `make demo` |
 | `docs/video/demonstracao.mp4` | Vídeo de demonstração (cerca de 7 minutos) |
 
 ## Autores
