@@ -25,6 +25,7 @@ A ordem da cadeia e os parâmetros de cada VNF estão em `config/chain.yaml`.
 - [Vídeo de demonstração](docs/video/demonstracao.mp4) (cerca de 7 minutos)
 - [Guia da demonstração](docs/guia-demonstracao.md)
 - [Guião da apresentação](docs/guia-apresentacao.md)
+- [Roteiro da demonstração](docs/roteiro-demonstracao.md): comandos pela ordem, com o que aparece em cada um
 
 ## Resultado principal
 
